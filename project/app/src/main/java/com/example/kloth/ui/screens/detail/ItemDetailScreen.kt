@@ -38,7 +38,6 @@ fun ItemDetailScreen(
     detailViewModel: DetailViewModel,
     modifier: Modifier = Modifier,
     onBackClick: () -> Unit = {},
-    onShareClick: () -> Unit = {},
     onAddToCartClick: () -> Unit = {},
     onWriteReviewClick: () -> Unit = {},
     onReviewClick: (String) -> Unit = {},
@@ -106,7 +105,6 @@ fun ItemDetailScreen(
 
         // Navegación y otros eventos
         onBackClick = onBackClick,
-        onShareClick = onShareClick,
         onAddToCartClick = onAddToCartClick,
         onWriteReviewClick = onWriteReviewClick,
         onLikeReviewClick = { reviewId -> detailViewModel.toggleReviewLike(reviewId) },

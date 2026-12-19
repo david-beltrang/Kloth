@@ -19,7 +19,6 @@ fun HeroImageSection(
     isFavorite: Boolean = false,
     onBackClick: () -> Unit = {},
     onFavoriteClick: () -> Unit = {},
-    onShareClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -42,11 +41,10 @@ fun HeroImageSection(
                 .padding(16.dp)
         )
 
-        // Acciones de Favorito y Compartir
+        // Acción de Favorito
         HeroOverlayActions(
             isFavorite = isFavorite,
             onFavoriteClick = onFavoriteClick,
-            onShareClick = onShareClick,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(16.dp)

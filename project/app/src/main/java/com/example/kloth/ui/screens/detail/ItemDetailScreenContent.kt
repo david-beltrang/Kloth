@@ -33,7 +33,6 @@ fun ItemDetailScreenContent(
 
     // Navegación y otros eventos
     onBackClick: () -> Unit = {},
-    onShareClick: () -> Unit = {},
     onAddToCartClick: () -> Unit = {},
     onWriteReviewClick: () -> Unit = {},
     onLikeReviewClick: (String) -> Unit = {},
@@ -57,8 +56,7 @@ fun ItemDetailScreenContent(
                 imageModel = product.imageUrl ?: product.imageRes,
                 isFavorite = product.isFavorite,
                 onBackClick = onBackClick,
-                onFavoriteClick = onFavoriteClick,
-                onShareClick = onShareClick
+                onFavoriteClick = onFavoriteClick
             )
         }
         item {
