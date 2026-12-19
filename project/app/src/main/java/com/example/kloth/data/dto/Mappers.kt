@@ -14,31 +14,34 @@ import android.text.format.DateUtils
 fun ArticleInfo.toPostItem(
     creator: UserDtoGeneric?,
     reviews: List<ReviewDtoGeneric>,
-    usersById: Map<String, UserDtoGeneric>
+    usersById: Map<String, UserDtoGeneric>,
+    deletedUserName: String
 ): PostItem {
     val creatorProfile = creator?.toUserProfileInfo()
     return PostItem(
         id = id,
         creatorId = creatorId,
-        creatorName = creatorProfile?.username?.trim() ?: DELETED_USER,
+        creatorName = creatorProfile?.username?.trim() ?: deletedUserName,
         timeAgo = timeAgo(createdAt),
         avatarUrl = creatorProfile?.profileImageUrl ?: "",
         commentsCount = reviews.size.toString(),
         tags = emptyList(),
-        product = withReviews(reviews, usersById)
+        product = withReviews(reviews, usersById, deletedUserName)
     )
 }
 
-fun ArticleInfo.withReviews(reviews: List<ReviewDtoGeneric>, usersById: Map<String, UserDtoGeneric>): ArticleInfo =
+fun ArticleInfo.withReviews(
+    reviews: List<ReviewDtoGeneric>,
+    usersById: Map<String, UserDtoGeneric>,
+    deletedUserName: String
+): ArticleInfo =
     copy(
         averageRating = calculateAverageRating(reviews),
         reviewsCount = reviews.size,
         reviewsList = reviews.map { review ->
-            review.toReviewData(usersById[review.authorIdKey()])
+            review.toReviewData(usersById[review.authorIdKey()], deletedUserName)
         }
     )
-
-private const val DELETED_USER = "Usuario eliminado"
 
 // PRENDA -> "Prenda", igual que la etiqueta que ya mostraba la app
 fun typeLabel(typeArticle: String): String =
