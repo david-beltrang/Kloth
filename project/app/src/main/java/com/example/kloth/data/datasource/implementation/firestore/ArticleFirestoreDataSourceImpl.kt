@@ -1,5 +1,7 @@
 package com.example.kloth.data.datasource.implementation.firestore
 
+import android.content.Context
+import com.example.kloth.R
 import com.example.kloth.data.datasource.services.ArticleRemoteDataSource
 import com.example.kloth.data.dto.ArticleDtoGeneric
 import com.example.kloth.data.dto.ArticleFirestoreDto
@@ -9,10 +11,12 @@ import com.example.kloth.data.dto.ReviewFirestoreDto
 import com.example.kloth.data.dto.UpdateArticleDto
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
+import dagger.hilt.android.qualifiers.ApplicationContext
 import jakarta.inject.Inject
 import kotlinx.coroutines.tasks.await
 
 class ArticleFirestoreDataSourceImpl @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val db: FirebaseFirestore
 ): ArticleRemoteDataSource{
     override suspend fun getAllArticles(): List<ArticleDtoGeneric> {
@@ -26,7 +30,7 @@ class ArticleFirestoreDataSourceImpl @Inject constructor(
     override suspend fun getArticleById(id: String): ArticleDtoGeneric {
         val doc = db.collection("articles").document(id).get().await()
         return doc.toObject(ArticleFirestoreDto::class.java)?.copy(articleId = doc.id)
-            ?: throw Exception("Artículo no encontrado")
+            ?: throw Exception(context.getString(R.string.detail_not_found_title))
     }
 
     override suspend fun createArticle(article: CreateArticleDto){
