@@ -1,6 +1,8 @@
 package com.example.kloth.data.repository
 
+import android.content.Context
 import android.util.Log
+import com.example.kloth.R
 import com.example.kloth.data.datasource.implementation.firestore.ReviewFirestoreDataSourceImpl
 import com.example.kloth.data.dto.CreateReviewDto
 import com.example.kloth.data.dto.CreateCommentDto
@@ -12,6 +14,7 @@ import com.example.kloth.data.local.ReviewLikeState
 import com.example.kloth.data.local.ReviewMapPin
 import java.time.Instant
 import java.time.temporal.ChronoUnit
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
@@ -22,6 +25,7 @@ import kotlinx.coroutines.flow.map
 // Centraliza las operaciones de reseñas y comentarios antes de llegar a Firestore.
 @Singleton
 class ReviewRepository @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val reviewDataSource: ReviewFirestoreDataSourceImpl,
     private val userRepository: UserRepository
 ) {
@@ -35,7 +39,7 @@ class ReviewRepository @Inject constructor(
                 reviews.filter { it.eliminated != true }.map { dto ->
                     // El conteo viene de la subcoleccion de comentarios de cada reseña.
                     val commentsCount = reviewDataSource.getCommentsCount(dto.reviewId)
-                    dto.toReviewData(usersById[dto.authorIdKey()])
+                    dto.toReviewData(usersById[dto.authorIdKey()], context.getString(R.string.deleted_user))
                         .copy(commentsCountText = commentsCount.toString())
                 }
             }
@@ -51,7 +55,7 @@ class ReviewRepository @Inject constructor(
         val reviewsWithAuthor = reviews
             .filter { it.eliminated != true }
             .map { reviewDto ->
-                reviewDto.toReviewData(usersById[reviewDto.authorIdKey()])
+                reviewDto.toReviewData(usersById[reviewDto.authorIdKey()], context.getString(R.string.deleted_user))
             }
         Result.success(reviewsWithAuthor)
     } catch (e: Exception) {
@@ -65,7 +69,7 @@ class ReviewRepository @Inject constructor(
 
         val usersById = users.associateBy { it.toUserProfileInfo().id }
         // Combina reseña, autor, comentarios y estado del like para la pantalla de detalle.
-        val detail = reviewDto.toReviewData(usersById[reviewDto.authorIdKey()])
+        val detail = reviewDto.toReviewData(usersById[reviewDto.authorIdKey()], context.getString(R.string.deleted_user))
         val comments = reviewDataSource.getComments(id).map { comment ->
             val isLikedByMe = currentUserId?.let { userId ->
                 reviewDataSource.isCommentLikedByUser(id, comment.commentId, userId)
@@ -113,7 +117,7 @@ class ReviewRepository @Inject constructor(
         val usersById = userRepository.getAllUsers().associateBy { it.toUserProfileInfo().id }
         val pins = reviews
             .filter { it.eliminated != true && it.isCreatedAtOrAfter(since) }
-            .mapNotNull { it.toReviewMapPin(usersById[it.authorIdKey()]) }
+            .mapNotNull { it.toReviewMapPin(usersById[it.authorIdKey()], context.getString(R.string.deleted_user)) }
         Result.success(pins)
     } catch (e: Exception) {
         Log.e("ReviewRepository", "Error al cargar los reviews del mapa", e)
@@ -157,7 +161,7 @@ class ReviewRepository @Inject constructor(
                 id = commentId,
                 authorId = userId,
                 authorName = username,
-                timeAgo = "Ahora",
+                timeAgo = context.getString(R.string.time_now),
                 avatarRes = com.example.kloth.R.drawable.profile,
                 avatarUrl = profileImageUrl,
                 commentText = text.trim(),

@@ -61,9 +61,9 @@ fun FollowListScreenContent(
                     val isOwnList = currentUserId != null && currentUserId == listOwnerId
                     val actionLabel = when {
                         currentUserId == null || currentUserId == user.id -> null
-                        isOwnList && listType == "followers" -> "Eliminar"
-                        user.id in followingUserIds -> "Dejar de seguir"
-                        else -> "Seguir"
+                        isOwnList && listType == "followers" -> stringResource(R.string.follow_list_remove)
+                        user.id in followingUserIds -> stringResource(R.string.follow_list_unfollow)
+                        else -> stringResource(R.string.profile_follow)
                     }
                     FollowUserRow(
                         user = user,

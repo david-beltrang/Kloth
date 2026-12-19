@@ -1,12 +1,15 @@
 package com.example.kloth.ui.screens.tryOn
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.kloth.R
 import com.example.kloth.data.local.ModelPicType
 import com.example.kloth.data.repository.AuthRepository
 import com.example.kloth.data.repository.ModelPicRepository
 import com.example.kloth.data.repository.TryOnRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,6 +20,7 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 class TryOnViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val modelPicRepository: ModelPicRepository,
     private val tryOnRepository: TryOnRepository,
     private val authRepository: AuthRepository
@@ -42,7 +46,7 @@ class TryOnViewModel @Inject constructor(
                 it.copy(
                     isLoadingModelPics = false,
                     phase = TryOnPhase.ERROR,
-                    errorMessage = "Inicia sesión para usar Try On"
+                    errorMessage = context.getString(R.string.try_on_login_required)
                 )
             }
             return
@@ -65,7 +69,7 @@ class TryOnViewModel @Inject constructor(
                         it.copy(
                             isLoadingModelPics = false,
                             phase = TryOnPhase.ERROR,
-                            errorMessage = error.message ?: "No se pudieron cargar tus fotos"
+                            errorMessage = error.message ?: context.getString(R.string.try_on_load_failed)
                         )
                     }
                 }
@@ -94,7 +98,7 @@ class TryOnViewModel @Inject constructor(
         val publicationId = state.publicationId ?: return
         val baseModelPicId = state.selectedBaseModelPicId ?: return
         if (authRepository.currentUser == null) {
-            showGenerationError("Inicia sesión para usar Try On")
+            showGenerationError(context.getString(R.string.try_on_login_required))
             return
         }
 
@@ -109,7 +113,7 @@ class TryOnViewModel @Inject constructor(
                     showGeneratedResult(result.imageUrl, result.modelPicId)
                 }
                 .onFailure { error ->
-                    showGenerationError(error.message ?: "No se pudo generar la imagen")
+                    showGenerationError(error.message ?: context.getString(R.string.try_on_generation_failed))
                 }
         }
     }

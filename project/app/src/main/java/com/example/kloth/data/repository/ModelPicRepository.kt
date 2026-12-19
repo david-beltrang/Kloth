@@ -1,15 +1,19 @@
 package com.example.kloth.data.repository
 
+import android.content.Context
 import android.net.Uri
 import android.util.Log
+import com.example.kloth.R
 import com.example.kloth.data.datasource.services.ModelPicRemoteDataSource
 import com.example.kloth.data.local.ModelPic
 import kotlinx.coroutines.CancellationException
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class ModelPicRepository @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val modelPicDataSource: ModelPicRemoteDataSource,
     private val storageRepository: StorageRepository
 ) {
@@ -30,8 +34,8 @@ class ModelPicRepository @Inject constructor(
         imageUri: Uri,
         contentType: String?
     ): Result<String> = try {
-        if (userId.isBlank()) throw IllegalArgumentException("El ID del usuario es obligatorio")
-        if (name.isBlank()) throw IllegalArgumentException("El nombre de la imagen es obligatorio")
+        if (userId.isBlank()) throw IllegalArgumentException(context.getString(R.string.model_pic_user_id_required))
+        if (name.isBlank()) throw IllegalArgumentException(context.getString(R.string.model_pic_name_required))
 
         val uploadedImage = storageRepository.uploadModelPicImage(userId, imageUri, contentType)
             .getOrElse { throw it }

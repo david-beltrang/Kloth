@@ -16,10 +16,10 @@ abstract class ReviewDtoGeneric {
     abstract fun articleIdKey(): String
     abstract fun authorIdKey(): String
 
-    abstract fun toReviewData(author: UserDtoGeneric?): ReviewData
+    abstract fun toReviewData(author: UserDtoGeneric?, deletedUserName: String): ReviewData
 
     // Devuelve null si el review no tiene coordenadas (ubicación opcional)
-    abstract fun toReviewMapPin(author: UserDtoGeneric?): ReviewMapPin?
+    abstract fun toReviewMapPin(author: UserDtoGeneric?, deletedUserName: String): ReviewMapPin?
 
     // Filtro defensivo: si el parseo del timestamp falla, se excluye el review del mapa
     fun isCreatedAtOrAfter(since: java.time.Instant): Boolean {
@@ -50,12 +50,12 @@ data class ReviewRetrofitDto(
     override fun articleIdKey(): String = articleId.toString()
     override fun authorIdKey(): String = userId.toString()
 
-    override fun toReviewData(author: UserDtoGeneric?): ReviewData {
+    override fun toReviewData(author: UserDtoGeneric?, deletedUserName: String): ReviewData {
         val authorProfile = author?.toUserProfileInfo()
         return ReviewData(
             id = reviewId.toString(),
             authorId = userId.toString(),
-            authorName = authorProfile?.username?.trim() ?: "Usuario eliminado",
+            authorName = authorProfile?.username?.trim() ?: deletedUserName,
             timeAgo = timeAgo(createdAt),
             avatarRes = R.drawable.profile,
             avatarUrl = authorProfile?.profileImageUrl,
@@ -66,7 +66,7 @@ data class ReviewRetrofitDto(
         )
     }
 
-    override fun toReviewMapPin(author: UserDtoGeneric?): ReviewMapPin? {
+    override fun toReviewMapPin(author: UserDtoGeneric?, deletedUserName: String): ReviewMapPin? {
         val lat = latitude ?: return null
         val lng = longitude ?: return null
         val profile = author?.toUserProfileInfo()
@@ -74,7 +74,7 @@ data class ReviewRetrofitDto(
             reviewId = reviewId.toString(),
             articleId = articleId.toString(),
             authorId = userId.toString(),
-            authorName = profile?.username?.trim() ?: "Usuario eliminado",
+            authorName = profile?.username?.trim() ?: deletedUserName,
             avatarUrl = profile?.profileImageUrl,
             rating = rating.toFloat(),
             reviewText = text?.trim().orEmpty(),
@@ -102,12 +102,12 @@ data class ReviewFirestoreDto(
     override fun articleIdKey(): String = articleId
     override fun authorIdKey(): String = userId
 
-    override fun toReviewData(author: UserDtoGeneric?): ReviewData {
+    override fun toReviewData(author: UserDtoGeneric?, deletedUserName: String): ReviewData {
         val authorProfile = author?.toUserProfileInfo()
         return ReviewData(
             id = reviewId,
             authorId = userId,
-            authorName = authorProfile?.username?.trim() ?: "Usuario eliminado",
+            authorName = authorProfile?.username?.trim() ?: deletedUserName,
             timeAgo = timeAgo(createdAt),
             avatarRes = R.drawable.profile,
             avatarUrl = authorProfile?.profileImageUrl,
@@ -118,7 +118,7 @@ data class ReviewFirestoreDto(
         )
     }
 
-    override fun toReviewMapPin(author: UserDtoGeneric?): ReviewMapPin? {
+    override fun toReviewMapPin(author: UserDtoGeneric?, deletedUserName: String): ReviewMapPin? {
         val lat = latitude ?: return null
         val lng = longitude ?: return null
         val profile = author?.toUserProfileInfo()
@@ -126,7 +126,7 @@ data class ReviewFirestoreDto(
             reviewId = reviewId,
             articleId = articleId,
             authorId = userId,
-            authorName = profile?.username?.trim() ?: "Usuario eliminado",
+            authorName = profile?.username?.trim() ?: deletedUserName,
             avatarUrl = profile?.profileImageUrl,
             rating = rating.toFloat(),
             reviewText = text?.trim().orEmpty(),

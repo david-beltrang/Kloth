@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.example.kloth.R
 import com.example.kloth.data.local.PostItem
 import com.example.kloth.data.local.ModelPicType
 import com.example.kloth.ui.screens.modelPics.ModelPicViewModel
@@ -119,5 +120,5 @@ private fun getImageDisplayName(context: Context, uri: Uri): String {
         ?.substringBeforeLast('.', displayName)
         ?.trim()
         ?.takeIf { it.isNotEmpty() }
-        ?: "Foto de modelo"
+        ?: context.getString(R.string.profile_model_pic_default_name)
 }

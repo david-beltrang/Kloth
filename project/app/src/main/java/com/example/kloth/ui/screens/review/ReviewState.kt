@@ -7,7 +7,7 @@ import com.example.kloth.ui.utils.TranslationTextState
 data class ReviewState(
     val currentUserId: String? = null,
     val currentUserImageUrl: String? = null,
-    val currentUserName: String = "Tú",
+    val currentUserName: String = "",
     // Vacía mientras se carga la reseña desde Firestore
     val resena: ReviewData = ReviewData(
         id = "",

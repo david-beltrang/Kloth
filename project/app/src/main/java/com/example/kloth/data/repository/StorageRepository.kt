@@ -58,7 +58,7 @@ class StorageRepository @Inject constructor(
             val authenticatedUserId = auth.currentUser?.uid
                 ?: return Result.failure(Exception(context.getString(R.string.storage_error_user_not_logged_in)))
             if (authenticatedUserId != userId) {
-                return Result.failure(SecurityException("El usuario autenticado no coincide con el propietario"))
+                return Result.failure(SecurityException(context.getString(R.string.storage_owner_mismatch)))
             }
 
             val path = "modelPics/$userId/${UUID.randomUUID()}"

@@ -23,7 +23,7 @@ import com.example.kloth.ui.utils.TranslationTextState
 @Composable
 fun RatingsAndReviewsSection(
     averageRating: Float = 0f,
-    reviewsCountText: String = "(0 reseñas)",
+    reviewsCountText: String = "",
     reviewsList: List<ReviewData> = emptyList(),
     onWriteReviewClick: () -> Unit = {},
     onLikeReviewClick: (String) -> Unit = {},

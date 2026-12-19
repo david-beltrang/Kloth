@@ -1,12 +1,15 @@
 package com.example.kloth.ui.screens.modelPics
 
+import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.kloth.R
 import com.example.kloth.data.local.ModelPicType
 import com.example.kloth.data.repository.AuthRepository
 import com.example.kloth.data.repository.ModelPicRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
@@ -18,6 +21,7 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 class ModelPicViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val modelPicRepository: ModelPicRepository,
     private val authRepository: AuthRepository
 ) : ViewModel() {
@@ -33,7 +37,7 @@ class ModelPicViewModel @Inject constructor(
                 it.copy(
                     modelPics = emptyList(),
                     isLoading = false,
-                    errorMessage = "Inicia sesión para ver tus model pics"
+                    errorMessage = context.getString(R.string.model_pics_login_required_load)
                 )
             }
             return
@@ -52,7 +56,7 @@ class ModelPicViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = error.message ?: "No se pudieron cargar tus model pics"
+                        errorMessage = error.message ?: context.getString(R.string.model_pics_load_failed)
                     )
                 }
             }
@@ -68,7 +72,7 @@ class ModelPicViewModel @Inject constructor(
         val userId = authRepository.currentUser?.uid
         if (userId.isNullOrBlank()) {
             _uiState.update {
-                it.copy(uploadErrorMessage = "Inicia sesión para subir una model pic")
+                it.copy(uploadErrorMessage = context.getString(R.string.model_pics_login_required_upload))
             }
             return
         }
@@ -93,7 +97,7 @@ class ModelPicViewModel @Inject constructor(
                     _uiState.update {
                         it.copy(
                             isUploadingBaseModelPic = false,
-                            uploadErrorMessage = error.message ?: "No se pudo subir la model pic"
+                            uploadErrorMessage = error.message ?: context.getString(R.string.model_pics_upload_failed)
                         )
                     }
                 }
