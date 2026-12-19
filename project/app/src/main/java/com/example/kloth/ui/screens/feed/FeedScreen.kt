@@ -1,61 +1,116 @@
 package com.example.kloth.ui.screens.feed
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.kloth.R
-import com.example.kloth.ui.theme.KlothSecondary
-import com.example.kloth.ui.theme.RedInferno
-
-data class PostItem(
-    val creatorName: String,
-    val timeAgo: String,
-    val avatarUrl: String,
-    val postImageUrl: String,
-    val title: String,
-    val rating: String,
-    val reviewCount: Int,
-    val comments: String,
-    val description: String,
-    val tags: List<String>,
-    val category: String,
-    val categoryColor: Color
-)
+import com.example.kloth.data.local.ModelPicType
+import com.example.kloth.ui.screens.feed.components.FeedTabRow
+import com.example.kloth.ui.screens.tryOn.TryOnViewModel
+import com.example.kloth.ui.screens.tryOn.components.TryOnDialog
 
 @Composable
 fun FeedScreen(
-    modifier: Modifier = Modifier
+    feedViewModel: FeedViewModel = hiltViewModel(),
+    modifier: Modifier = Modifier,
+    onProductClick: (String) -> Unit = {},
+    onProfileClick: (String) -> Unit = {},
+    onNavigateToModelPics: (ModelPicType, String?) -> Unit = { _, _ -> }
 ) {
-    val mockPosts = listOf(
-        PostItem(
-            creatorName = "Isabela",
-            timeAgo = "2 hours ago",
-            avatarUrl = "https://lh3.googleusercontent.com/aida-public/AB6AXuDBMyCAVr9pWrd_sDsyfrx2v7B_wwZXc4En_Hj06fTPAnAoiyn85C9FsH8p6U6PiT3-zoF2ygVqjkcaxTd2qvb0dJco59T-gId4rhTYZRrypPBw7D21cyI8jziwbOHXhi6RvASwrKdMXNtFM4PZ4vmw0j-UQYyz-l9jQO_PKjkApgQurneLQYUD05xXGaJiFbJ7J7lnhsLCcMpV1reEReT6SL0W_OBqa0a_7S4P7IwHGSYytO0DdrGagg",
-            postImageUrl = "https://lh3.googleusercontent.com/aida-public/AB6AXuDpW3hTQoK-jwp_QytcmHQOJubOsBnRcVsFRLEcNgPdJCKBG-Az5EM7-DRqTigUiaQ6z8HyWpQaHZUwssvqN8KO_vvC8raEh0FUbOpUv2AXfPTNpcyQktFe7wSFGEyhbhuVrHh0loG-el0Ziv7BFu3YgwsjMTEzkEsjjHKuEE4VW43CRnM6mepoinTZokHM9SxVv_FfSXm_48q454nLpntqlr6ieAxDR6VBbjzF9cH3h3UimDgRUF9Tng",
-            title = "Suit elegante negro",
-            rating = "4.8",
-            reviewCount = 124,
-            comments = "42",
-            description = "Este traje define la elegancia y minimalismo con sus cortes",
-            tags = listOf("minimalista", "otoño", "black outfits"),
-            category = stringResource(R.string.badge_couture),
-            categoryColor = RedInferno
-        ),
-        PostItem(
-            creatorName = "Mary Luz",
-            timeAgo = "5 hours ago",
-            avatarUrl = "https://lh3.googleusercontent.com/aida-public/AB6AXuC95eWrmdTsvGcWV1NOUN0MzDh83ydDTJqbvYHSRent__IorafJzU75Ekw0imOsmu5YbxUD-D0qrfUPEiAoELNQVHAX2SfPPaZ6dkXRauvVK2mFKBibQgRBCGlVs1xNmHyT5S18k_aVV0-Up-7GWyhZlRS67xh60NH6BFRtcs245CfgwFdlKZqwEBb4mAyhh4eWgoCTcw0VWdfN06gzCnR0W5LMsyphOFYFDv884Cdk6Ld-Gr60z9QFdA",
-            postImageUrl = "https://lh3.googleusercontent.com/aida-public/AB6AXuB1KG55WXpe9UvmdGLd27HVJIBZfnEGtrsbetkZBgmDeqtGIgk2bHncKagU1Tb-cieQm3z8oZr_I-EU3NWzPzaiTVoHtLBbr8jeqaxaYeLxIYTqhbNk_cJfl6G_zqDE-DDh_7JXvS7WOV-SO_zEcI9nAi2iph5yKUMIfrHv3eTG5bAtNiZHgnDbYu6iB_7oSDlG59oFSFV0ejX5e3_F6W-tQp4H7YBAK-Y3JVNtQpE5fhWSwvWi-Y9rnw",
-            title = "Vestido blanco largo",
-            rating = "4.5",
-            reviewCount = 89,
-            comments = "18",
-            description = "Este vestido es la muestra de que no se necesita algo extravagante para brillar",
-            tags = listOf("minimalista", "summer", "timeless"),
-            category = stringResource(R.string.badge_essentials),
-            categoryColor = KlothSecondary
+    val state by feedViewModel.uiState.collectAsState()
+    val tryOnViewModel: TryOnViewModel = hiltViewModel()
+    val tryOnState by tryOnViewModel.uiState.collectAsState()
+
+    // Se recarga cada vez que la pantalla vuelve a entrar en composición
+    LaunchedEffect(Unit) {
+        feedViewModel.getAllPosts()
+    }
+
+    Box(modifier = modifier.fillMaxSize()) {
+        Surface(
+            modifier = Modifier
+                .fillMaxSize()
+                .testTag("homeScreen")
+                .then(if (tryOnState.isDialogVisible) Modifier.blur(10.dp) else Modifier),
+            color = MaterialTheme.colorScheme.background
+        ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                FeedTabRow(
+                    selectedTabIndex = state.selectedTabIndex,
+                    onTabSelected = { feedViewModel.onTabSelected(it) }
+                )
+                when {
+                    state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator()
+                    }
+                    state.errorMessage != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                text = state.errorMessage ?: "",
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(horizontal = 32.dp)
+                            )
+                            TextButton(onClick = { feedViewModel.getAllPosts() }) {
+                                Text(text = stringResource(R.string.feed_retry))
+                            }
+                        }
+                    }
+                    state.selectedTabIndex == 0 && !state.hasFollowing -> Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = stringResource(R.string.feed_follow_prompt),
+                            color = MaterialTheme.colorScheme.onBackground,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.padding(horizontal = 32.dp)
+                        )
+                    }
+                    else -> FeedScreenContent(
+                        mockPosts = state.posts,
+                        onProductClick = onProductClick,
+                        onProfileClick = onProfileClick,
+                        onTryOnClick = { post ->
+                            tryOnViewModel.openDialog(post.product.id, post.product.imageUrl)
+                        },
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+            }
+        }
+
+        TryOnDialog(
+            state = tryOnState,
+            onDismiss = tryOnViewModel::dismissDialog,
+            onSelectBaseModelPic = tryOnViewModel::selectBaseModelPic,
+            onRetryClick = tryOnViewModel::retryLoadModelPics,
+            onGenerateClick = tryOnViewModel::requestGeneration,
+            onUploadBasePicClick = {
+                tryOnViewModel.dismissDialog()
+                onNavigateToModelPics(ModelPicType.BASE, null)
+            },
+            onContinueClick = { modelPicId ->
+                tryOnViewModel.onContinueConsumed()
+                onNavigateToModelPics(ModelPicType.GENERATED, modelPicId)
+            }
         )
-    )
-    FeedScreenContent(modifier,mockPosts)
+    }
 }

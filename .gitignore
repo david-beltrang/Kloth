@@ -1,4 +1,4 @@
-# Gradle files
+﻿# Gradle files
 .gradle/
 .kotlin/
 build/
@@ -36,3 +36,10 @@ google-services.json
 
 # Claude Code
 .claude/
+
+# Codex
+AGENTS.md
+
+# OS files
+.DS_Store
+Thumbs.db

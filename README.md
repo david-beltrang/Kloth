@@ -20,7 +20,11 @@ A diferencia de una red social tradicional basada solo en publicaciones, Kloth c
 | **Publicación** | Prendas, Outfits | Contenido personal del usuario; aparece en su perfil |
 | **Catálogo** | Marcas, Eventos | Registro compartido y reutilizable por toda la comunidad |
 
+<<<<<<< HEAD
 Sobre cualquier artículo se pueden buscar, ver detalle, calificar (0–5), reseñar, comentar y dar like.
+=======
+Sobre cualquier artículo se pueden buscar, ver detalle, calificar (0–5) estrellas, reseñar, comentar y dar like.
+>>>>>>> develop
 
 ---
 
@@ -41,6 +45,7 @@ Documentación completa de requisitos y reglas de negocio: [`docs/requirements.m
 
 ## Estado actual
 
+<<<<<<< HEAD
 La app está en fase de **UI / prototipo visual**. Las pantallas usan datos de ejemplo; la navegación entre pantallas está desactivada temporalmente (se alterna la pantalla activa desde `MainActivity`).
 
 | Pantalla | Descripción |
@@ -49,6 +54,25 @@ La app está en fase de **UI / prototipo visual**. Las pantallas usan datos de e
 | **Explore** | Catálogo con búsqueda, chips de categoría y filtros |
 | **Item Detail** | Hero image, info del producto, ratings y reseñas |
 | **Profile** | Header de usuario, stats y tabs de contenido |
+=======
+- Login, registro y recuperación de contraseña
+
+- Feed con tabs de Following y For You
+
+- Buscar y explorar artículos con filtros por categoría
+
+- Detalle de artículo con rating y reseñas
+
+- Crear prendas, outfits, marcas y eventos
+
+- Comentarios con respuestas (2 niveles), likes y seguimiento
+
+- Notificaciones de seguidores, likes, comentarios y menciones
+
+- Perfil con stats, publicaciones y artículos calificados
+
+La navegación entre pantallas está implementada y funciona. Los datos por ahora son mock — todavía no hay backend.
+>>>>>>> develop
 
 ---
 
@@ -60,17 +84,21 @@ La app está en fase de **UI / prototipo visual**. Las pantallas usan datos de e
 | **Jetpack Compose** + Material 3 | UI declarativa |
 | **Android Gradle Plugin** | Build del proyecto |
 | **Coil** | Carga de imágenes |
+<<<<<<< HEAD
 | **AndroidX Lifecycle / Activity Compose** | Ciclo de vida y host Compose |
 
 - **minSdk**: 26  
 - **targetSdk / compileSdk**: 37  
 - **applicationId**: `com.example.kloth`
+=======
+>>>>>>> develop
 
 ---
 
 ## Estructura del repositorio
 
 ```text
+<<<<<<< HEAD
 Kloth/
 ├── docs/                     # Documentación del producto y del equipo
 │   ├── functional-spec.md    # Especificación funcional
@@ -88,6 +116,33 @@ Kloth/
 │           ├── screens/      # Feed, Explore, Detail, Profile
 │           └── theme/        # Colores, tipografía y tema
 └── README.md
+=======
+
+Kloth/
+
+├── docs/               # Specs, diagramas y logo
+
+├── project/            # El proyecto Android (abrir esta en Android Studio)
+
+│   └── app/src/main/java/com/example/kloth/
+
+│       ├── data/       # Modelos mock
+
+│       ├── ui/
+
+│       │   ├── screens/    # Feed, Explore, Detail, Profile, Auth, etc.
+
+│       │   ├── components/ # Componentes reutilizables
+
+│       │   ├── navigation/ # Nav graph
+
+│       │   └── theme/      # Colores y tipografía
+
+│       └── ...
+
+└── README.md
+
+>>>>>>> develop
 ```
 
 ---

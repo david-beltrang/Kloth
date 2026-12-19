@@ -3,6 +3,7 @@ package com.example.kloth.ui.screens.feed.components
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.kloth.R
@@ -21,7 +22,8 @@ link de referencia: https://www.jetpackcompose.pro/tabs/tabrow/
 @Composable
 fun FeedTabRow(
     modifier: Modifier = Modifier,
-    selectedTabIndex: Int = 0
+    selectedTabIndex: Int = 0,
+    onTabSelected: (Int) -> Unit = {}
 ) {
     TabRow(
         selectedTabIndex = selectedTabIndex,
@@ -34,7 +36,8 @@ fun FeedTabRow(
     ) {
         Tab(
             selected = selectedTabIndex == 0,
-            onClick = { /* TODO */ },
+            onClick = { onTabSelected(0) },
+            modifier = Modifier.testTag("tabFollowing"),
             text = {
                 Text(
                     text = stringResource(R.string.tab_following),
@@ -44,7 +47,8 @@ fun FeedTabRow(
         )
         Tab(
             selected = selectedTabIndex == 1,
-            onClick = { /* TODO */ },
+            onClick = { onTabSelected(1) },
+            modifier = Modifier.testTag("tabForYou"),
             text = {
                 Text(
                     text = stringResource(R.string.tab_for_you),
