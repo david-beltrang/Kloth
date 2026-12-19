@@ -1,5 +1,7 @@
 package com.example.kloth.data.datasource.implementation.firestore
 
+import android.content.Context
+import com.example.kloth.R
 import com.example.kloth.data.datasource.services.UserRemoteDataSource
 import com.example.kloth.data.dto.RegisterUserDto
 import com.example.kloth.data.dto.UserDtoGeneric
@@ -11,10 +13,14 @@ import com.example.kloth.data.dto.ArticleDtoGeneric
 import com.example.kloth.data.dto.ArticleFirestoreDto
 import com.example.kloth.data.local.UserFollowState
 import java.time.Instant
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.tasks.await
 
-class UserFirestoreDataSourceImpl @Inject constructor(private val db: FirebaseFirestore): UserRemoteDataSource {
+class UserFirestoreDataSourceImpl @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val db: FirebaseFirestore
+) : UserRemoteDataSource {
     override suspend fun getAllUsers(): List<UserDtoGeneric> {
         return db.collection("users").get().await().documents.mapNotNull { doc ->
             doc.toObject(UserFirestoreDto::class.java)?.copy(userId = doc.id)
@@ -25,7 +31,7 @@ class UserFirestoreDataSourceImpl @Inject constructor(private val db: FirebaseFi
         val docRef = db.collection("users").document(id)
         val respuesta = docRef.get().await()
         return respuesta.toObject(UserFirestoreDto::class.java)?.copy(userId = respuesta.id)
-            ?: throw Exception("No se pudo obtener el usuario")
+            ?: throw Exception(context.getString(R.string.auth_error_user_not_found))
     }
 
     override suspend fun registerUser(
@@ -56,6 +62,12 @@ class UserFirestoreDataSourceImpl @Inject constructor(private val db: FirebaseFi
     suspend fun updateFcmToken(userId: String, token: String) {
         db.collection("users").document(userId)
             .set(mapOf("fcmToken" to token), SetOptions.merge())
+            .await()
+    }
+
+    override suspend fun updateLanguageTag(userId: String, languageTag: String) {
+        db.collection("users").document(userId)
+            .set(mapOf("languageTag" to languageTag), SetOptions.merge())
             .await()
     }
 

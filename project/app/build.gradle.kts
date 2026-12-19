@@ -8,6 +8,10 @@ plugins {
     alias(libs.plugins.firebase.crashlytics) 
 }
 
+val useFirebaseEmulators = providers.gradleProperty("useFirebaseEmulators")
+    .map { it.toBooleanStrictOrNull() ?: error("useFirebaseEmulators must be true or false") }
+    .orElse(false)
+
 android {
     namespace = "com.example.kloth"
     compileSdk = 37
@@ -20,6 +24,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "com.example.kloth.HiltTestRunner"
+        buildConfigField("boolean", "USE_FIREBASE_EMULATORS", useFirebaseEmulators.get().toString())
     }
 
     buildTypes {
@@ -44,6 +49,9 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+    lint {
+        error += "MissingTranslation"
     }
     // En unit tests (JVM) Android Log/APIs no existen; evita crash al llamar Log.e en el repo.
     testOptions {
@@ -70,6 +78,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.navigation.compose)
     testImplementation(libs.junit)
@@ -81,7 +90,7 @@ dependencies {
     implementation("androidx.compose.runtime:runtime-livedata:1.8.3")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
     debugImplementation(libs.androidx.compose.ui.test.manifest)
-    debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation(libs.androidx.compose.ui.tooling)
 
     //Hilt
     implementation(libs.dagger.hilt)
@@ -93,6 +102,7 @@ dependencies {
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.auth)
     implementation(libs.firebase.storage)
+    implementation(libs.firebase.functions)
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.analytics)
 
@@ -110,6 +120,13 @@ dependencies {
     //
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-messaging")
+
+    // MapLibre
+    implementation(libs.maplibre.android)
+    // Google Location
+    implementation(libs.play.services.location)
+    implementation(libs.mlkit.translate)
+    implementation(libs.mlkit.language.id)
 
     //Adicionales
     testImplementation("io.mockk:mockk:1.13.14")

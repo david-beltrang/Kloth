@@ -7,6 +7,7 @@ import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ModalDrawerSheet
@@ -48,7 +49,7 @@ fun KlothApp() {
 
     FirebaseMessaging.getInstance().token.addOnCompleteListener{ task->
         if(task.isSuccessful){
-            Log.d("Token", task.result)
+            Log.d("Token", "FCM token retrieved")
         } else {
             Log.d("Token", "Error getting token")
         }
@@ -119,7 +120,9 @@ fun KlothApp() {
     ) { innerPadding ->
         AppNavigation(
             navController = navController,
-            modifier = Modifier.padding(innerPadding)
+            modifier = Modifier
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding)
         )
     }
 }

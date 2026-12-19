@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -19,7 +18,6 @@ import com.example.kloth.ui.theme.KlothTheme
 fun HeroOverlayActions(
     isFavorite: Boolean,
     onFavoriteClick: () -> Unit,
-    onShareClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -32,11 +30,6 @@ fun HeroOverlayActions(
             contentDescription = if (isFavorite) stringResource(R.string.cd_remove_favorite) else stringResource(R.string.cd_add_favorite),
             onClick = onFavoriteClick
         )
-        ActionButton(
-            icon = Icons.Outlined.Share,
-            contentDescription = stringResource(R.string.cd_share),
-            onClick = onShareClick
-        )
     }
 }
 
@@ -46,8 +39,7 @@ fun HeroOverlayActionsPreview() {
     KlothTheme {
         HeroOverlayActions(
             isFavorite = true,
-            onFavoriteClick = {},
-            onShareClick = {}
+            onFavoriteClick = {}
         )
     }
 }
