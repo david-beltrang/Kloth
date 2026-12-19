@@ -45,10 +45,4 @@ data class ArticleInfo(
         get() = categoryTag.trim().equals("prenda", ignoreCase = true) ||
             categoryTag.trim().equals("outfit", ignoreCase = true)
 
-    /**
-     * Texto con la cantidad de reseñas, p. ej. "(12 reseñas)".
-     * Se deriva de [reviewsCount] para que nunca haya un número inventado.
-     */
-    val reviewsCountText: String
-        get() = if (reviewsCount == 1) "(1 reseña)" else "($reviewsCount reseñas)"
 }

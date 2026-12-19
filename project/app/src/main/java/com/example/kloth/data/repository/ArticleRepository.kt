@@ -1,6 +1,8 @@
 package com.example.kloth.data.repository
 
+import android.content.Context
 import android.util.Log
+import com.example.kloth.R
 import com.example.kloth.data.datasource.implementation.firestore.ArticleFirestoreDataSourceImpl
 import com.example.kloth.data.datasource.implementation.firestore.ReviewFirestoreDataSourceImpl
 import com.example.kloth.data.dto.CreateArticleDto
@@ -9,11 +11,13 @@ import com.example.kloth.data.dto.toPostItem
 import com.example.kloth.data.dto.withReviews
 import com.example.kloth.data.local.ArticleInfo
 import com.example.kloth.data.local.PostItem
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class ArticleRepository @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val articleDataSource: ArticleFirestoreDataSourceImpl,
     private val userRepository: UserRepository,
     private val reviewDataSource: ReviewFirestoreDataSourceImpl,
@@ -39,7 +43,8 @@ class ArticleRepository @Inject constructor(
                 article.toPostItem(
                     creator = usersById[article.creatorId],
                     reviews = reviewsByArticle[article.id].orEmpty(),
-                    usersById = usersById
+                    usersById = usersById,
+                    deletedUserName = context.getString(R.string.deleted_user)
                 )
             }
         Result.success(posts)
@@ -59,7 +64,8 @@ class ArticleRepository @Inject constructor(
         val usersById = users.associateBy { it.toUserProfileInfo().id }
         val detail = articleInfo.withReviews(
             reviews = validReviews,
-            usersById = usersById
+            usersById = usersById,
+            deletedUserName = context.getString(R.string.deleted_user)
         )
         Result.success(detail)
     } catch (e: Exception) {
