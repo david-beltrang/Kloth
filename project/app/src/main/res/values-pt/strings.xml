@@ -327,4 +327,24 @@
     <string name="view_original_button">Ver original</string>
     <string name="translation_loading">Traduzindo…</string>
     <string name="translation_error">Não foi possível traduzir este texto. Tente novamente.</string>
+    <!-- Hardcoded UI strings moved to resources -->
+    <string name="profile_model_pic_default_name">Foto de modelo</string>
+    <string name="model_pics_login_required_load">Inicie sessão para ver as suas fotos de modelo</string>
+    <string name="model_pics_load_failed">Não foi possível carregar as suas fotos de modelo</string>
+    <string name="model_pics_login_required_upload">Inicie sessão para enviar uma foto de modelo</string>
+    <string name="model_pics_upload_failed">Não foi possível enviar a foto de modelo</string>
+    <string name="try_on_login_required">Inicie sessão para usar o Try On</string>
+    <string name="try_on_load_failed">Não foi possível carregar as suas fotos</string>
+    <string name="try_on_generation_failed">Não foi possível gerar a imagem</string>
+    <string name="try_on_auth_missing">Não há uma sessão ativa do Firebase Auth</string>
+    <string name="try_on_response_invalid">A resposta do Try On não está no formato esperado</string>
+    <string name="try_on_response_missing_model_pic_id">A resposta do Try On não contém modelPicId</string>
+    <string name="try_on_response_missing_image_url">A resposta do Try On não contém imageUrl</string>
+    <string name="model_pic_user_id_required">O ID do utilizador é obrigatório</string>
+    <string name="model_pic_name_required">O nome da imagem é obrigatório</string>
+    <string name="model_pic_url_required">A URL da imagem é obrigatória</string>
+    <string name="model_pic_storage_path_required">O caminho do Storage é obrigatório</string>
+    <string name="storage_owner_mismatch">O utilizador autenticado não coincide com o proprietário</string>
+    <string name="deleted_user">Utilizador eliminado</string>
+    <string name="location_unavailable">Não foi possível obter a localização</string>
 </resources>

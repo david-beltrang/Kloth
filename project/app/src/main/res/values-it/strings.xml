@@ -327,4 +327,24 @@
     <string name="view_original_button">Visualizza originale</string>
     <string name="translation_loading">Traduzione…</string>
     <string name="translation_error">Impossibile tradurre questo testo. Riprova.</string>
+    <!-- Hardcoded UI strings moved to resources -->
+    <string name="profile_model_pic_default_name">Foto modello</string>
+    <string name="model_pics_login_required_load">Accedi per vedere le tue foto modello</string>
+    <string name="model_pics_load_failed">Impossibile caricare le tue foto modello</string>
+    <string name="model_pics_login_required_upload">Accedi per caricare una foto modello</string>
+    <string name="model_pics_upload_failed">Impossibile caricare la foto modello</string>
+    <string name="try_on_login_required">Accedi per usare Try On</string>
+    <string name="try_on_load_failed">Impossibile caricare le tue foto</string>
+    <string name="try_on_generation_failed">Impossibile generare l’immagine</string>
+    <string name="try_on_auth_missing">Nessuna sessione Firebase Auth attiva</string>
+    <string name="try_on_response_invalid">La risposta di Try On non è nel formato previsto</string>
+    <string name="try_on_response_missing_model_pic_id">La risposta di Try On non contiene modelPicId</string>
+    <string name="try_on_response_missing_image_url">La risposta di Try On non contiene imageUrl</string>
+    <string name="model_pic_user_id_required">L’ID utente è obbligatorio</string>
+    <string name="model_pic_name_required">Il nome dell’immagine è obbligatorio</string>
+    <string name="model_pic_url_required">L’URL dell’immagine è obbligatorio</string>
+    <string name="model_pic_storage_path_required">Il percorso di Storage è obbligatorio</string>
+    <string name="storage_owner_mismatch">L’utente autenticato non corrisponde al proprietario</string>
+    <string name="deleted_user">Utente eliminato</string>
+    <string name="location_unavailable">Impossibile ottenere la posizione</string>
 </resources>

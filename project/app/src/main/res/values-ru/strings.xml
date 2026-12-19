@@ -329,4 +329,24 @@
     <string name="view_original_button">Показать оригинал</string>
     <string name="translation_loading">Перевод…</string>
     <string name="translation_error">Не удалось перевести текст. Попробуйте ещё раз.</string>
+    <!-- Hardcoded UI strings moved to resources -->
+    <string name="profile_model_pic_default_name">Фото модели</string>
+    <string name="model_pics_login_required_load">Войдите, чтобы просмотреть свои фото моделей</string>
+    <string name="model_pics_load_failed">Не удалось загрузить ваши фото моделей</string>
+    <string name="model_pics_login_required_upload">Войдите, чтобы загрузить фото модели</string>
+    <string name="model_pics_upload_failed">Не удалось загрузить фото модели</string>
+    <string name="try_on_login_required">Войдите, чтобы использовать Try On</string>
+    <string name="try_on_load_failed">Не удалось загрузить ваши фото</string>
+    <string name="try_on_generation_failed">Не удалось создать изображение</string>
+    <string name="try_on_auth_missing">Нет активной сессии Firebase Auth</string>
+    <string name="try_on_response_invalid">Ответ Try On имеет неожиданный формат</string>
+    <string name="try_on_response_missing_model_pic_id">Ответ Try On не содержит modelPicId</string>
+    <string name="try_on_response_missing_image_url">Ответ Try On не содержит imageUrl</string>
+    <string name="model_pic_user_id_required">ID пользователя обязателен</string>
+    <string name="model_pic_name_required">Имя изображения обязательно</string>
+    <string name="model_pic_url_required">URL изображения обязателен</string>
+    <string name="model_pic_storage_path_required">Путь Storage обязателен</string>
+    <string name="storage_owner_mismatch">Аутентифицированный пользователь не совпадает с владельцем</string>
+    <string name="deleted_user">Удалённый пользователь</string>
+    <string name="location_unavailable">Не удалось определить местоположение</string>
 </resources>

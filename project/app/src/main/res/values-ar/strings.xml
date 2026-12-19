@@ -331,4 +331,24 @@
     <string name="view_original_button">عرض النص الأصلي</string>
     <string name="translation_loading">جارٍ الترجمة…</string>
     <string name="translation_error">تعذرت ترجمة هذا النص. حاول مرة أخرى.</string>
+    <!-- Hardcoded UI strings moved to resources -->
+    <string name="profile_model_pic_default_name">صورة الموديل</string>
+    <string name="model_pics_login_required_load">سجّل الدخول لعرض صور الموديل الخاصة بك</string>
+    <string name="model_pics_load_failed">تعذر تحميل صور الموديل الخاصة بك</string>
+    <string name="model_pics_login_required_upload">سجّل الدخول لرفع صورة موديل</string>
+    <string name="model_pics_upload_failed">تعذر رفع صورة الموديل</string>
+    <string name="try_on_login_required">سجّل الدخول لاستخدام Try On</string>
+    <string name="try_on_load_failed">تعذر تحميل صورك</string>
+    <string name="try_on_generation_failed">تعذر إنشاء الصورة</string>
+    <string name="try_on_auth_missing">لا توجد جلسة Firebase Auth نشطة</string>
+    <string name="try_on_response_invalid">استجابة Try On ليست بالتنسيق المتوقع</string>
+    <string name="try_on_response_missing_model_pic_id">استجابة Try On لا تحتوي على modelPicId</string>
+    <string name="try_on_response_missing_image_url">استجابة Try On لا تحتوي على imageUrl</string>
+    <string name="model_pic_user_id_required">معرف المستخدم مطلوب</string>
+    <string name="model_pic_name_required">اسم الصورة مطلوب</string>
+    <string name="model_pic_url_required">رابط الصورة مطلوب</string>
+    <string name="model_pic_storage_path_required">مسار التخزين مطلوب</string>
+    <string name="storage_owner_mismatch">المستخدم المصادَّق عليه لا يطابق المالك</string>
+    <string name="deleted_user">مستخدم محذوف</string>
+    <string name="location_unavailable">تعذر الحصول على الموقع</string>
 </resources>

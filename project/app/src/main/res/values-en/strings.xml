@@ -300,4 +300,24 @@
     <string name="view_original_button">View original</string>
     <string name="translation_loading">Translating…</string>
     <string name="translation_error">Could not translate this text. Please try again.</string>
+    <!-- Hardcoded UI strings moved to resources -->
+    <string name="profile_model_pic_default_name">Model photo</string>
+    <string name="model_pics_login_required_load">Sign in to view your model photos</string>
+    <string name="model_pics_load_failed">Could not load your model photos</string>
+    <string name="model_pics_login_required_upload">Sign in to upload a model photo</string>
+    <string name="model_pics_upload_failed">Could not upload the model photo</string>
+    <string name="try_on_login_required">Sign in to use Try On</string>
+    <string name="try_on_load_failed">Could not load your photos</string>
+    <string name="try_on_generation_failed">Could not generate the image</string>
+    <string name="try_on_auth_missing">No active Firebase Auth session</string>
+    <string name="try_on_response_invalid">Try On response was not in the expected format</string>
+    <string name="try_on_response_missing_model_pic_id">Try On response does not contain modelPicId</string>
+    <string name="try_on_response_missing_image_url">Try On response does not contain imageUrl</string>
+    <string name="model_pic_user_id_required">User ID is required</string>
+    <string name="model_pic_name_required">Image name is required</string>
+    <string name="model_pic_url_required">Image URL is required</string>
+    <string name="model_pic_storage_path_required">Storage path is required</string>
+    <string name="storage_owner_mismatch">Authenticated user does not match the owner</string>
+    <string name="deleted_user">Deleted user</string>
+    <string name="location_unavailable">Could not get your location</string>
 </resources>

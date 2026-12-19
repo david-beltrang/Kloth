@@ -327,4 +327,24 @@
     <string name="view_original_button">Original ansehen</string>
     <string name="translation_loading">Wird übersetzt…</string>
     <string name="translation_error">Dieser Text konnte nicht übersetzt werden. Bitte versuche es erneut.</string>
+    <!-- Hardcoded UI strings moved to resources -->
+    <string name="profile_model_pic_default_name">Model-Foto</string>
+    <string name="model_pics_login_required_load">Melde dich an, um deine Model-Fotos zu sehen</string>
+    <string name="model_pics_load_failed">Deine Model-Fotos konnten nicht geladen werden</string>
+    <string name="model_pics_login_required_upload">Melde dich an, um ein Model-Foto hochzuladen</string>
+    <string name="model_pics_upload_failed">Das Model-Foto konnte nicht hochgeladen werden</string>
+    <string name="try_on_login_required">Melde dich an, um Try On zu nutzen</string>
+    <string name="try_on_load_failed">Deine Fotos konnten nicht geladen werden</string>
+    <string name="try_on_generation_failed">Das Bild konnte nicht generiert werden</string>
+    <string name="try_on_auth_missing">Keine aktive Firebase Auth-Sitzung</string>
+    <string name="try_on_response_invalid">Die Try On-Antwort hat nicht das erwartete Format</string>
+    <string name="try_on_response_missing_model_pic_id">Die Try On-Antwort enthält keine modelPicId</string>
+    <string name="try_on_response_missing_image_url">Die Try On-Antwort enthält keine imageUrl</string>
+    <string name="model_pic_user_id_required">Die Benutzer-ID ist erforderlich</string>
+    <string name="model_pic_name_required">Der Bildname ist erforderlich</string>
+    <string name="model_pic_url_required">Die Bild-URL ist erforderlich</string>
+    <string name="model_pic_storage_path_required">Der Storage-Pfad ist erforderlich</string>
+    <string name="storage_owner_mismatch">Der angemeldete Benutzer stimmt nicht mit dem Eigentümer überein</string>
+    <string name="deleted_user">Gelöschter Benutzer</string>
+    <string name="location_unavailable">Standort konnte nicht abgerufen werden</string>
 </resources>

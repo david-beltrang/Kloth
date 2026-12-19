@@ -377,4 +377,24 @@
     <string name="view_original_button">Ver original</string>
     <string name="translation_loading">Traduciendo…</string>
     <string name="translation_error">No se pudo traducir este texto. Inténtalo de nuevo.</string>
+    <!-- Hardcoded UI strings moved to resources -->
+    <string name="profile_model_pic_default_name">Foto de modelo</string>
+    <string name="model_pics_login_required_load">Inicia sesión para ver tus model pics</string>
+    <string name="model_pics_load_failed">No se pudieron cargar tus model pics</string>
+    <string name="model_pics_login_required_upload">Inicia sesión para subir una model pic</string>
+    <string name="model_pics_upload_failed">No se pudo subir la model pic</string>
+    <string name="try_on_login_required">Inicia sesión para usar Try On</string>
+    <string name="try_on_load_failed">No se pudieron cargar tus fotos</string>
+    <string name="try_on_generation_failed">No se pudo generar la imagen</string>
+    <string name="try_on_auth_missing">No hay una sesión de Firebase Auth activa</string>
+    <string name="try_on_response_invalid">La respuesta de Try On no tiene el formato esperado</string>
+    <string name="try_on_response_missing_model_pic_id">La respuesta de Try On no contiene modelPicId</string>
+    <string name="try_on_response_missing_image_url">La respuesta de Try On no contiene imageUrl</string>
+    <string name="model_pic_user_id_required">El ID del usuario es obligatorio</string>
+    <string name="model_pic_name_required">El nombre de la imagen es obligatorio</string>
+    <string name="model_pic_url_required">La URL de la imagen es obligatoria</string>
+    <string name="model_pic_storage_path_required">La ruta de Storage es obligatoria</string>
+    <string name="storage_owner_mismatch">El usuario autenticado no coincide con el propietario</string>
+    <string name="deleted_user">Usuario eliminado</string>
+    <string name="location_unavailable">No se pudo obtener la ubicación</string>
 </resources>
